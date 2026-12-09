@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติวสอบกลางภาค ภาษาอังกฤษ ป.3 — English Midterm Quest (Units 1–5)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --font-main: "Sarabun", "Sukhumvit Set", "Noto Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
+    }
+    body {
+      font-family: var(--font-main);
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-btn { transition: all 0.16s ease; }
+    .choice-btn:active { transform: scale(0.99); }
+    .nav-dot { transition: all 0.15s ease; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-break { page-break-inside: avoid; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button id="btn-home-logo" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white flex items-center justify-center shadow-sm font-extrabold text-base group-hover:scale-105 transition shrink-0">
+          EN
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 truncate leading-tight">ภาษาอังกฤษ ป.3 (Midterm)</h1>
+          <p class="text-xs text-slate-500 truncate">Starter &amp; Units 1–5 • อ่านออกเสียง EN + แปลไทย</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Timer Badge -->
+        <div id="header-timer" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-sm font-bold">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span id="timer-display">50:00</span>
+        </div>
+
+        <!-- Speech Speed Toggle -->
+        <div class="hidden sm:inline-flex items-center bg-blue-50 border border-blue-200 rounded-xl p-1 text-xs font-bold" title="ความเร็วเสียงอ่านภาษาอังกฤษ">
+          <button id="btn-speed-slow" class="px-2 py-1 rounded-lg bg-blue-600 text-white transition">ช้า</button>
+          <button id="btn-speed-normal" class="px-2 py-1 rounded-lg text-blue-700 hover:bg-blue-100 transition">ปกติ</button>
+        </div>
+
+        <!-- Vocab & Grammar Guide -->
+        <button id="btn-open-study" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-sm font-bold transition" title="คำศัพท์พร้อมเสียง & สรุป Grammar">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">คำศัพท์ &amp; Grammar</span>
+        </button>
+
+        <!-- Answer Key & Print -->
+        <button id="btn-open-answerkey" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition" title="ดูเฉลย / พิมพ์ข้อสอบ">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span class="hidden md:inline">เฉลย / พิมพ์</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="no-print flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME / DASHBOARD ==================== -->
+    <section id="view-home" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-teal-800 text-white p-6 sm:p-8 shadow-lg">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-semibold text-amber-300">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Primary 3 • 2nd Semester Midterm Scope (Textbook pp. 4–55)</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            English Midterm Adventure ป.3
+          </h2>
+          <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+            ครบทุกบทเรียนตั้งแต่ <strong>Starter &amp; Units 1–5</strong> รวม <strong>40 คะแนน</strong> แบ่งเป็น <strong>ตอนที่ 1 ปรนัย A–D (30 ข้อ)</strong> และ <strong>ตอนที่ 2 Boss Mission เติมเนื้อเรื่องจากตาราง (10 ช่อง)</strong> พร้อมปุ่ม <strong>อ่านออกเสียงภาษาอังกฤษ</strong> และ <strong>แปลภาษาไทยพร้อมเสียง</strong> ทุกข้อ!
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button id="btn-start-practice" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-blue-900 hover:bg-blue-50 font-bold text-sm sm:text-base shadow-md transition">
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+              <span>โหมดฝึกทำ (มีเสียงอ่าน + เฉลยทีละข้อ)</span>
+            </button>
+            <button id="btn-start-exam" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm sm:text-base shadow-md transition">
+              <i data-lucide="timer" class="w-5 h-5"></i>
+              <span>โหมดจำลองสอบ (50 นาที)</span>
+            </button>
+            <button id="btn-shuffle-set" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-sm sm:text-base transition">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span>สลับข้อ &amp; เปลี่ยนเรื่อง Boss Mission</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Set Info -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="current-set-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">ชุดมาตรฐาน (Boss: Maya's Diary)</span>
+          <span class="text-sm text-slate-600">ปรนัย <strong>30 ข้อ (30 คะแนน)</strong> + Boss Mission เติมคำ <strong>10 ช่อง (10 คะแนน)</strong> = รวม <strong>40 คะแนน</strong></span>
+        </div>
+        <button id="btn-reset-standard" class="hidden text-xs sm:text-sm text-blue-700 hover:underline font-semibold">กลับไปใช้ชุดมาตรฐาน</button>
+      </div>
+
+      <!-- 6 Unit / Level Cards Matching PDF Scope -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Unit 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-bold">Level 1 • pp. 4–17 (6 ข้อ)</span>
+              <span class="text-xl">⏰</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">Starter &amp; Unit 1: A Busy Day</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Daily routines (have breakfast/dinner, brush teeth), clock time (What time...?), school travel (by bus/car, walk to school).</p>
+          </div>
+          <button data-quick-unit="u1" class="btn-quick-unit mt-4 w-full py-2 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-xs transition flex items-center justify-center gap-1">
+            <span>ฝึกเฉพาะ Unit 1 (6 ข้อ)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Unit 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-bold">Level 2 • pp. 18–27 (6 ข้อ)</span>
+              <span class="text-xl">📚</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">Unit 2: School Is Cool!</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Subjects (Art, IT, math, music, PE, science), books (atlas, cookbook, dictionary, comic), Do you have...? / What do you have...?</p>
+          </div>
+          <button data-quick-unit="u2" class="btn-quick-unit mt-4 w-full py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs transition flex items-center justify-center gap-1">
+            <span>ฝึกเฉพาะ Unit 2 (6 ข้อ)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Unit 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">Level 3 • pp. 28–37 (6 ข้อ)</span>
+              <span class="text-xl">🏥</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">Unit 3: Our Town &amp; Safety</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Hospital, fire station, post office, mall, museum, crosswalk, noisy city vs. quiet country, There's / There isn't / Is there...?</p>
+          </div>
+          <button data-quick-unit="u3" class="btn-quick-unit mt-4 w-full py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs transition flex items-center justify-center gap-1">
+            <span>ฝึกเฉพาะ Unit 3 (6 ข้อ)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Unit 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Level 4 • pp. 38–47 (6 ข้อ)</span>
+              <span class="text-xl">🦁</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">Unit 4: Animal Magic</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Wild animals, body parts (beak, claws, fur, wings, tail), diets (carnivores, herbivores, omnivores), Is it jumping? / It doesn't have.</p>
+          </div>
+          <button data-quick-unit="u4" class="btn-quick-unit mt-4 w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition flex items-center justify-center gap-1">
+            <span>ฝึกเฉพาะ Unit 4 (6 ข้อ)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Unit 5 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">Level 5 • pp. 48–55 (6 ข้อ)</span>
+              <span class="text-xl">🎸</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">Unit 5: Fun Time! &amp; Hobbies</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Doing exercise, rollerblading, playing the recorder, internet uses, instruments (string, wind, percussion), like / don't like / for + V-ing.</p>
+          </div>
+          <button data-quick-unit="u5" class="btn-quick-unit mt-4 w-full py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-xs transition flex items-center justify-center gap-1">
+            <span>ฝึกเฉพาะ Unit 5 (6 ข้อ)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Boss Level -->
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border-2 border-amber-300 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 text-xs font-extrabold">Boss Level • ตอนที่ 2 (10 คะแนน)</span>
+              <span class="text-xl">🏆</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">Secret Diary Decoder (เติมเรื่อง)</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">อ่านตารางข้อมูล (Notes &amp; Clues) แล้วเติมคำลงในช่องว่าง 10 ช่องให้สมบูรณ์ เหมือนในชุด Midterm Quest (Maya / Noah / Lily)</p>
+          </div>
+          <button data-quick-unit="boss" class="btn-quick-unit mt-4 w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs transition flex items-center justify-center gap-1">
+            <span>ฝึกเฉพาะ Boss Level (10 ช่อง)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Practice History -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+            <h3 class="font-bold text-slate-800">ประวัติการฝึกทำข้อสอบ</h3>
+          </div>
+          <button id="btn-clear-history" class="hidden text-xs text-slate-400 hover:text-rose-500 transition">ล้างประวัติ</button>
+        </div>
+        <div id="history-container" class="text-sm text-slate-500">
+          ยังไม่มีประวัติการทำข้อสอบ ลองเข้าไปฟังคำศัพท์หรือเริ่มทำชุดแรกกันเลย!
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ / EXAM WORKSPACE ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Top Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="btn-back-home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>หน้าแรก</span>
+          </button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="quiz-mode-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">โหมดฝึกทำ</span>
+            <span id="quiz-scope-label" class="text-xs sm:text-sm font-semibold text-slate-600">ครบทุกบท (40 คะแนน)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <span>ทำแล้ว</span>
+            <span id="quiz-answered-count" class="font-bold text-blue-700">0/31</span>
+          </div>
+          <div class="w-24 sm:w-36 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button id="btn-submit-exam" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+            ส่งข้อสอบ
+          </button>
+        </div>
+      </div>
+
+      <!-- Question + Navigator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+            <!-- Header Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-number-pill" class="px-3 py-1 rounded-xl bg-blue-600 text-white font-bold text-sm">Question 1</span>
+                <span id="q-unit-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Unit 1: A Busy Day</span>
+              </div>
+              <button id="btn-flag-question" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-600 text-xs font-semibold transition">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                <span id="flag-label">ติดธงทบทวน</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <div id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></div>
+
+            <!-- Audio & Thai Translation Toolbar (ALWAYS AVAILABLE!) -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="btn-q-speak-en" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>อ่านโจทย์ภาษาอังกฤษ</span>
+              </button>
+              <button id="btn-q-toggle-th" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs sm:text-sm font-bold transition">
+                <i data-lucide="languages" class="w-4 h-4"></i>
+                <span id="btn-q-th-label">ดูคำแปลภาษาไทย</span>
+              </button>
+              <button id="btn-q-speak-th" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold transition">
+                <i data-lucide="volume-1" class="w-4 h-4"></i>
+                <span>ฟังคำแปลไทย</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Thai Translation Box -->
+            <div id="q-thai-box" class="hidden rounded-2xl bg-teal-50/80 border border-teal-200 px-4 py-3 text-sm sm:text-base text-teal-950 font-semibold">
+              <span class="text-xs font-bold text-teal-700 block mb-0.5">คำแปลภาษาไทย:</span>
+              <span id="q-thai-text"></span>
+            </div>
+
+            <!-- Answer Area (MCQ or Boss Cloze) -->
+            <div id="q-answer-area" class="space-y-3"></div>
+
+            <!-- Practice Action Bar -->
+            <div id="practice-check-bar" class="hidden pt-2 flex flex-wrap items-center gap-3">
+              <button id="btn-check-current" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                <span>ตรวจคำตอบข้อนี้</span>
+              </button>
+              <button id="btn-hint-current" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                <span>ขอคำใบ้ (Grammar Clue)</span>
+              </button>
+            </div>
+
+            <!-- Hint Box -->
+            <div id="q-hint-box" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">
+              <div class="font-bold flex items-center gap-1.5 mb-1">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+                <span>คำใบ้ (Grammar Clue)</span>
+              </div>
+              <p id="q-hint-text" class="leading-relaxed"></p>
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="q-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border text-sm sm:text-base space-y-2.5"></div>
+
+            <!-- Prev / Next Footer -->
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100 gap-3">
+              <button id="btn-prev-q" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-sm transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                <span>ข้อก่อนหน้า</span>
+              </button>
+              <span id="q-position-text" class="text-xs sm:text-sm font-semibold text-slate-400">1 / 31</span>
+              <button id="btn-next-q" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm transition">
+                <span>ข้อถัดไป</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Navigator -->
+        <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <i data-lucide="layout-grid" class="w-4 h-4 text-blue-600"></i>
+              <span>แผนผังข้อสอบ</span>
+            </h3>
+            <span id="nav-flagged-count" class="text-xs text-amber-600 font-semibold hidden">ติดธง 0 ข้อ</span>
+          </div>
+          <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-500">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> ข้อปัจจุบัน</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-300 inline-block"></span> ตอบแล้ว</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> ตอบถูก</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> ตอบผิด</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> ติดธงทบทวน</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200 inline-block"></span> ยังไม่ตอบ</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS ==================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+          <i data-lucide="award" class="w-9 h-9"></i>
+        </div>
+        <div>
+          <h2 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-slate-800">Quest Complete!</h2>
+          <p id="result-subtext" class="text-slate-500 text-sm sm:text-base mt-1"></p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6 py-2">
+          <div class="px-6 py-3 rounded-2xl bg-blue-50 border border-blue-200">
+            <div class="text-xs text-blue-700 font-semibold">คะแนนรวม</div>
+            <div id="result-total-score" class="text-3xl font-extrabold text-blue-700">0 / 40</div>
+          </div>
+          <div class="px-6 py-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-emerald-700 font-semibold">คิดเป็นร้อยละ</div>
+            <div id="result-percent" class="text-3xl font-extrabold text-emerald-700">0%</div>
+          </div>
+          <div class="px-6 py-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs text-amber-700 font-semibold">เวลาที่ใช้</div>
+            <div id="result-time-used" class="text-3xl font-extrabold text-amber-700">00:00</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="btn-retry-wrong" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span id="btn-retry-wrong-text">ฝึกทำเฉพาะข้อที่ตอบผิด</span>
+          </button>
+          <button id="btn-new-set-from-result" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span>สลับชุดโจทย์ใหม่</span>
+          </button>
+          <button id="btn-result-home" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>กลับหน้าแรก</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Analytics -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-600"></i>
+          <span>วิเคราะห์คะแนนแยกตาม Unit (สำหรับผู้ปกครอง)</span>
+        </h3>
+        <div id="topic-analytics-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Full Detailed Review -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-5 h-5 text-emerald-600"></i>
+            <span>เฉลยละเอียดพร้อมเสียงอ่านทุกข้อ</span>
+          </h3>
+          <div class="flex items-center gap-2">
+            <button data-review-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">ทั้งหมด</button>
+            <button data-review-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">เฉพาะข้อที่ผิด</button>
+            <button data-review-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">เฉพาะข้อที่ถูก</button>
+          </div>
+        </div>
+        <div id="results-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: STUDY GUIDE (VOCAB + GRAMMAR) ==================== -->
+    <section id="view-study" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="btn-study-back" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>กลับ</span>
+          </button>
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">คลังคำศัพท์พร้อมเสียงอ่าน (EN–TH) &amp; Must-Know Grammar</h2>
+            <p class="text-xs text-slate-500">กดปุ่มลำโพงที่คำศัพท์หรือประโยคตัวอย่างเพื่อฝึกออกเสียงก่อนสอบ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Must-Know Grammar Table (From Scope PDF p. 8) -->
+      <div class="bg-white rounded-3xl border border-teal-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-teal-800 flex items-center gap-2">
+          <i data-lucide="check-square" class="w-5 h-5 text-teal-600"></i>
+          <span>Must-Know Grammar &amp; Short Answers (สรุปไวยากรณ์ออกสอบแน่!)</span>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="bg-teal-700 text-white">
+                <th class="p-3 rounded-tl-xl">Grammar Pattern</th>
+                <th class="p-3">คำถาม / คำสังเกต (Trigger)</th>
+                <th class="p-3">รูปประโยคที่ถูกต้อง (Correct Exam Form)</th>
+                <th class="p-3 rounded-tr-xl">ฟังเสียง</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-bold text-slate-800">Do / Don't</td>
+                <td class="p-3">Do you have / like...?</td>
+                <td class="p-3 font-semibold text-teal-800">Yes, I do. / No, I don't.</td>
+                <td class="p-3"><button data-gram-say="Do you have art on Monday? Yes, I do. No, I don't." class="btn-gram-say px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold">🔊 EN</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-800">There is / isn't</td>
+                <td class="p-3">Is there a museum?</td>
+                <td class="p-3 font-semibold text-teal-800">Yes, there is. / No, there isn't.</td>
+                <td class="p-3"><button data-gram-say="Is there a museum? Yes, there is. No, there isn't." class="btn-gram-say px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold">🔊 EN</button></td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-bold text-slate-800">Verb + -ing</td>
+                <td class="p-3">It's / likes / don't like / for</td>
+                <td class="p-3 font-semibold text-teal-800">hopping, playing, looking at</td>
+                <td class="p-3"><button data-gram-say="It's hopping. She likes playing the recorder. It is for looking at photos." class="btn-gram-say px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold">🔊 EN</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-800">Base Verb (กริยาช่อง 1)</td>
+                <td class="p-3">How do you / It doesn't</td>
+                <td class="p-3 font-semibold text-teal-800">go to school / have fur</td>
+                <td class="p-3"><button data-gram-say="How do you go to school? It doesn't have fur." class="btn-gram-say px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold">🔊 EN</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Picture Vocabulary by Unit -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+            <i data-lucide="volume-2" class="w-5 h-5 text-blue-600"></i>
+            <span>คลังคำศัพท์ออกสอบ Units 1–5 (กดฟังเสียงอังกฤษ–ไทย)</span>
+          </h3>
+          <div id="vocab-unit-tabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ANSWER KEY & PRINT ==================== -->
+    <section id="view-answerkey" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="btn-answerkey-back" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>กลับ</span>
+          </button>
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">เฉลยละเอียดทั้งหมด &amp; พิมพ์กระดาษฝึกทำ</h2>
+            <p class="text-xs text-slate-500">ครบทั้ง 30 ข้อปรนัย + Boss Mission เติมคำ 10 ช่อง พร้อมคำแปลไทย</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-print-exam-only" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>พิมพ์เฉพาะข้อสอบ</span>
+          </button>
+          <button id="btn-print-with-key" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span>พิมพ์ข้อสอบพร้อมเฉลย</span>
+          </button>
+        </div>
+      </div>
+      <div id="answerkey-content" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Printable Area -->
+  <div id="print-area" class="print-only p-6 text-black"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="font-bold text-lg text-slate-800">ยืนยันการส่งข้อสอบ?</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-confirm-cancel" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">กลับไปทำต่อ</button>
+        <button id="btn-confirm-ok" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-2xl bg-slate-800 text-white text-sm font-semibold shadow-lg flex items-center gap-2"></div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== VOCABULARY BANK (UNITS 1-5 FROM SCOPE PDF) ====================
+    const VOCAB_BANK = [
+      // Unit 1
+      { u: 'u1', emoji: '⏰', en: 'get up', th: 'ตื่นนอน' },
+      { u: 'u1', emoji: '🍳', en: 'have breakfast', th: 'รับประทานอาหารเช้า' },
+      { u: 'u1', emoji: '🍱', en: 'have lunch', th: 'รับประทานอาหารกลางวัน' },
+      { u: 'u1', emoji: '🍝', en: 'have dinner', th: 'รับประทานอาหารเย็น' },
+      { u: 'u1', emoji: '🚿', en: 'take a shower', th: 'อาบน้ำ' },
+      { u: 'u1', emoji: '🪥', en: 'brush your teeth', th: 'แปรงฟัน' },
+      { u: 'u1', emoji: '🚌', en: 'go to school by bus', th: 'ไปโรงเรียนโดยรถบัส' },
+      { u: 'u1', emoji: '🚶', en: 'walk to school', th: 'เดินไปโรงเรียน' },
+      { u: 'u1', emoji: '🛌', en: 'go to bed', th: 'เข้านอน' },
+      // Unit 2
+      { u: 'u2', emoji: '🎨', en: 'art', th: 'วิชาศิลปะ' },
+      { u: 'u2', emoji: '💻', en: 'IT', th: 'วิชาคอมพิวเตอร์ / เทคโนโลยี' },
+      { u: 'u2', emoji: '➗', en: 'math', th: 'วิชาคณิตศาสตร์' },
+      { u: 'u2', emoji: '🎵', en: 'music', th: 'วิชาดนตรี' },
+      { u: 'u2', emoji: '🏃', en: 'PE', th: 'วิชาพลศึกษา' },
+      { u: 'u2', emoji: '🔬', en: 'science', th: 'วิชาวิทยาศาสตร์' },
+      { u: 'u2', emoji: '📖', en: 'dictionary', th: 'พจนานุกรม (ใช้หาความหมายคำศัพท์)' },
+      { u: 'u2', emoji: '🗺️', en: 'atlas', th: 'หนังสือแผนที่โลก' },
+      { u: 'u2', emoji: '🍰', en: 'cookbook', th: 'หนังสือตำราทำอาหาร' },
+      { u: 'u2', emoji: '💥', en: 'comic book', th: 'หนังสือการ์ตูน' },
+      { u: 'u2', emoji: '😂', en: 'joke book', th: 'หนังสือเรื่องตลก' },
+      // Unit 3
+      { u: 'u3', emoji: '🏥', en: 'hospital', th: 'โรงพยาบาล' },
+      { u: 'u3', emoji: '🚒', en: 'fire station', th: 'สถานีดับเพลิง' },
+      { u: 'u3', emoji: '📮', en: 'post office', th: 'ที่ทำการไปรษณีย์' },
+      { u: 'u3', emoji: '🛍️', en: 'mall', th: 'ห้างสรรพสินค้า' },
+      { u: 'u3', emoji: '🏛️', en: 'museum', th: 'พิพิธภัณฑ์' },
+      { u: 'u3', emoji: '🎬', en: 'movie theater', th: 'โรงภาพยนตร์' },
+      { u: 'u3', emoji: '🏊', en: 'swimming pool', th: 'สระว่ายน้ำ' },
+      { u: 'u3', emoji: '🚂', en: 'train station', th: 'สถานีรถไฟ' },
+      { u: 'u3', emoji: '🦓', en: 'crosswalk', th: 'ทางม้าลาย' },
+      { u: 'u3', emoji: '🏙️', en: 'noisy city / quiet country', th: 'เมืองที่เสียงดัง / ชนบทที่เงียบสงบ' },
+      // Unit 4
+      { u: 'u4', emoji: '🐊', en: 'crocodile', th: 'จระเข้' },
+      { u: 'u4', emoji: '🐯', en: 'tiger', th: 'เสือ' },
+      { u: 'u4', emoji: '🦩', en: 'flamingo', th: 'นกฟลามิงโก' },
+      { u: 'u4', emoji: '🦤', en: 'ostrich', th: 'นกกระจอกเทศ' },
+      { u: 'u4', emoji: '🦘', en: 'kangaroo', th: 'จิงโจ้' },
+      { u: 'u4', emoji: '🦅', en: 'beak and wings', th: 'จะงอยปากและปีก' },
+      { u: 'u4', emoji: '🐾', en: 'claws, fur, and tail', th: 'กรงเล็บ ขนสัตว์ และหาง' },
+      { u: 'u4', emoji: '🥩', en: 'carnivores', th: 'สัตว์กินเนื้อ (เช่น สิงโต เสือ)' },
+      { u: 'u4', emoji: '🌿', en: 'herbivores', th: 'สัตว์กินพืช (เช่น ช้าง ม้าลาย)' },
+      { u: 'u4', emoji: '🥗', en: 'omnivores', th: 'สัตว์กินทั้งพืชและสัตว์ (เช่น นกกระจอกเทศ)' },
+      // Unit 5
+      { u: 'u5', emoji: '🤸', en: 'doing exercise', th: 'ออกกำลังกาย' },
+      { u: 'u5', emoji: '🛼', en: 'rollerblading', th: 'เล่นโรลเลอร์เบลด' },
+      { u: 'u5', emoji: '🌳', en: 'going to the park', th: 'ไปสวนสาธารณะ' },
+      { u: 'u5', emoji: '🪈', en: 'playing the recorder', th: 'เป่าขลุ่ยรีคอร์เดอร์' },
+      { u: 'u5', emoji: '📺', en: 'watching TV', th: 'ดูโทรทัศน์' },
+      { u: 'u5', emoji: '🔍', en: 'finding information', th: 'ค้นหาข้อมูล' },
+      { u: 'u5', emoji: '🖼️', en: 'looking at photos', th: 'ดูรูปภาพ' },
+      { u: 'u5', emoji: '🎮', en: 'playing games', th: 'เล่นเกม' },
+      { u: 'u5', emoji: '🎻', en: 'string / wind / percussion', th: 'เครื่องสาย / เครื่องเป่า / เครื่องตี' }
+    ];
+
+    // ==================== PART 1: 30 MCQ QUESTIONS (6 PER UNIT) ====================
+    const PART1_QUESTIONS = [
+      // -------- UNIT 1: A Busy Day (Q1-Q6) --------
+      {
+        id: 1, unit: 'u1', unitName: 'Unit 1: A Busy Day', type: 'mcq', points: 1,
+        question: 'I __________ dinner with my family at seven o\'clock.',
+        speakFull: 'I have dinner with my family at seven o\'clock.',
+        thaiTrans: 'ฉัน __________ อาหารเย็นกับครอบครัวเวลาหนึ่งทุ่มตรง',
+        choices: ['go', 'take', 'have', 'do'],
+        answerIndex: 2,
+        hint: 'มื้ออาหาร (breakfast, lunch, dinner) ใช้กริยาตัวไหนนำหน้า?',
+        explanation: 'ใช้ "have" กับมื้ออาหารเสมอ ได้แก่ have breakfast, have lunch, have dinner'
+      },
+      {
+        id: 2, unit: 'u1', unitName: 'Unit 1: A Busy Day', type: 'mcq', points: 1,
+        question: 'Star goes to school __________ car every morning.',
+        speakFull: 'Star goes to school by car every morning.',
+        thaiTrans: 'สตาร์ไปโรงเรียน __________ รถยนต์ทุกเช้า',
+        choices: ['on', 'by', 'in', 'at'],
+        answerIndex: 1,
+        hint: 'หน้ายานพาหนะ (car, bus, train) ใช้คำบุพบทอะไร?',
+        explanation: 'ใช้ "by" หน้ายานพาหนะ เช่น by car, by bus, by train (แต่ถ้าเดินใช้ walk to school)'
+      },
+      {
+        id: 3, unit: 'u1', unitName: 'Unit 1: A Busy Day', type: 'mcq', points: 1,
+        question: 'A: __________ do you get up?   B: At six thirty.',
+        speakFull: 'What time do you get up? At six thirty.',
+        thaiTrans: 'A: คุณตื่นนอน __________?   B: เวลาหกโมงครึ่ง',
+        choices: ['Where', 'How', 'What time', 'Who'],
+        answerIndex: 2,
+        hint: 'คำตอบคือเวลา "At six thirty" (6:30) ต้องถามเวลาด้วยคำไหน?',
+        explanation: 'ถามเวลาตามนาฬิกาใช้ "What time...?" และตอบขึ้นต้นด้วย "At + เวลา"'
+      },
+      {
+        id: 4, unit: 'u1', unitName: 'Unit 1: A Busy Day', type: 'mcq', points: 1,
+        question: 'How do you __________ to school on Monday?',
+        speakFull: 'How do you go to school on Monday?',
+        thaiTrans: 'คุณ __________ โรงเรียนอย่างไรในวันจันทร์?',
+        choices: ['goes', 'go', 'going', 'went'],
+        answerIndex: 1,
+        hint: 'หลัง "do you" ต้องใช้กริยารูปเดิม (Base Verb) ไม่เติม s หรือ -ing!',
+        explanation: 'หลังคำช่วย "do you" ต้องใช้กริยาช่อง 1 รูปเดิมคือ "go" เสมอ'
+      },
+      {
+        id: 5, unit: 'u1', unitName: 'Unit 1: A Busy Day', type: 'mcq', points: 1,
+        question: 'Before you go to bed, remember to __________ your teeth.',
+        speakFull: 'Before you go to bed, remember to brush your teeth.',
+        thaiTrans: 'ก่อนเข้านอน อย่าลืม __________ ฟันของคุณนะ',
+        choices: ['wash', 'brush', 'drink', 'ride'],
+        answerIndex: 1,
+        hint: 'แปรงฟัน ภาษาอังกฤษเรียกว่าอะไร?',
+        explanation: '"brush your teeth" แปลว่า แปรงฟัน เป็นกิจวัตรสำคัญก่อนเข้านอน'
+      },
+      {
+        id: 6, unit: 'u1', unitName: 'Unit 1: A Busy Day', type: 'mcq', points: 1,
+        question: 'Every morning, Tom gets up and takes a __________ before breakfast.',
+        speakFull: 'Every morning, Tom gets up and takes a shower before breakfast.',
+        thaiTrans: 'ทุกเช้า ทอมตื่นนอนและอาบ __________ ก่อนอาหารเช้า',
+        choices: ['shower', 'bus', 'lunch', 'bed'],
+        answerIndex: 0,
+        hint: 'take a __________ = อาบน้ำฝักบัว',
+        explanation: '"take a shower" แปลว่า อาบน้ำ (ด้วยฝักบัว) เป็นคำศัพท์กิจวัตรประจำวันใน Unit 1'
+      },
+
+      // -------- UNIT 2: School Is Cool! (Q7-Q12) --------
+      {
+        id: 7, unit: 'u2', unitName: 'Unit 2: School Is Cool!', type: 'mcq', points: 1,
+        question: 'We paint pictures and draw animals in __________ class.',
+        speakFull: 'We paint pictures and draw animals in art class.',
+        thaiTrans: 'พวกเราระบายสีและวาดรูปสัตว์ในวิชา __________',
+        choices: ['math', 'art', 'IT', 'PE'],
+        answerIndex: 1,
+        hint: 'paint pictures (ระบายสี) และ draw (วาดรูป) เรียนในวิชาอะไร?',
+        explanation: 'การวาดรูปและระบายสีอยู่ในวิชาศิลปะ ("art")'
+      },
+      {
+        id: 8, unit: 'u2', unitName: 'Unit 2: School Is Cool!', type: 'mcq', points: 1,
+        question: 'A: __________ you have science on Friday?   B: Yes, I do.',
+        speakFull: 'Do you have science on Friday? Yes, I do.',
+        thaiTrans: 'A: คุณมีเรียนวิชาวิทยาศาสตร์วันศุกร์ไหม?   B: ใช่ ฉันมี',
+        choices: ['Does', 'Are', 'Do', 'Is'],
+        answerIndex: 2,
+        hint: 'สังเกตคำตอบ "Yes, I do." และประธานคือ "you"',
+        explanation: 'คำถามที่ประธานเป็น "you" และตอบว่า "Yes, I do." ต้องขึ้นต้นด้วย "Do"'
+      },
+      {
+        id: 9, unit: 'u2', unitName: 'Unit 2: School Is Cool!', type: 'mcq', points: 1,
+        question: 'I want to bake a chocolate cake. I need a __________.',
+        speakFull: 'I want to bake a chocolate cake. I need a cookbook.',
+        thaiTrans: 'ฉันอยากอบเค้กช็อกโกแลต ฉันต้องการ __________',
+        choices: ['dictionary', 'cookbook', 'atlas', 'joke book'],
+        answerIndex: 1,
+        hint: 'หนังสือสูตรทำอาหาร ภาษาอังกฤษเรียกว่าอะไร?',
+        explanation: '"cookbook" คือหนังสือตำราทำอาหาร (dictionary=พจนานุกรม, atlas=แผนที่, joke book=เรื่องตลก)'
+      },
+      {
+        id: 10, unit: 'u2', unitName: 'Unit 2: School Is Cool!', type: 'mcq', points: 1,
+        question: 'A: __________ do you have today?   B: I have PE and IT.',
+        speakFull: 'What do you have today? I have PE and IT.',
+        thaiTrans: 'A: วันนี้คุณมีเรียน __________?   B: ฉันมีเรียนพละและคอมพิวเตอร์',
+        choices: ['Who', 'What', 'When', 'Where'],
+        answerIndex: 1,
+        hint: 'ถามว่า "มีเรียนวิชาอะไร" ใช้คำขึ้นต้นว่าอะไร?',
+        explanation: 'ถามตารางเรียนว่าวันนี้มีเรียนวิชาอะไรใช้ "What do you have today?"'
+      },
+      {
+        id: 11, unit: 'u2', unitName: 'Unit 2: School Is Cool!', type: 'mcq', points: 1,
+        question: 'We run fast, jump high, and play sports in __________.',
+        speakFull: 'We run fast, jump high, and play sports in PE.',
+        thaiTrans: 'พวกเราวิ่งเร็ว กระโดดสูง และเล่นกีฬาในวิชา __________',
+        choices: ['music', 'Spanish', 'PE', 'math'],
+        answerIndex: 2,
+        hint: 'run (วิ่ง), jump (กระโดด), play sports (เล่นกีฬา) คือวิชาอะไร?',
+        explanation: '"PE" (Physical Education) คือวิชาพลศึกษา สำหรับเล่นกีฬาและออกกำลังกาย'
+      },
+      {
+        id: 12, unit: 'u2', unitName: 'Unit 2: School Is Cool!', type: 'mcq', points: 1,
+        question: 'Which sentence uses capital letters CORRECTLY?',
+        speakFull: 'I have English and Spanish on Monday.',
+        thaiTrans: 'ประโยคใดใช้อักษรตัวพิมพ์ใหญ่ได้ถูกต้องตามหลักการ?',
+        choices: [
+          'I have english on monday.',
+          'I have English and Spanish on Monday.',
+          'i have English on Monday.',
+          'I have spanish on monday.'
+        ],
+        answerIndex: 1,
+        hint: 'กฎ Unit 2: ชื่อวัน (Monday) และชื่อภาษา (English, Spanish) ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่เสมอ!',
+        explanation: 'คำขึ้นต้นประโยค ชื่อภาษา (English, Spanish) และชื่อวัน (Monday) ต้องใช้อักษรตัวพิมพ์ใหญ่เสมอ'
+      },
+
+      // -------- UNIT 3: Our Town & Safety (Q13-Q18) --------
+      {
+        id: 13, unit: 'u3', unitName: 'Unit 3: Our Town & Safety', type: 'mcq', points: 1,
+        question: 'Doctors and nurses help sick people at the __________.',
+        speakFull: 'Doctors and nurses help sick people at the hospital.',
+        thaiTrans: 'คุณหมอและพยาบาลช่วยเหลือคนป่วยที่ __________',
+        choices: ['post office', 'hospital', 'museum', 'mall'],
+        answerIndex: 1,
+        hint: 'sick people (คนป่วย) และ doctors (คุณหมอ) อยู่ที่ไหน?',
+        explanation: '"hospital" แปลว่า โรงพยาบาล เป็นสถานที่ที่หมอและพยาบาลรักษาคนป่วย'
+      },
+      {
+        id: 14, unit: 'u3', unitName: 'Unit 3: Our Town & Safety', type: 'mcq', points: 1,
+        question: 'A: Is there a museum in your town?   B: No, __________.',
+        speakFull: 'Is there a museum in your town? No, there isn\'t.',
+        thaiTrans: 'A: ในเมืองของคุณมีพิพิธภัณฑ์ไหม?   B: ไม่ ไม่มี',
+        choices: ['there is', 'it isn\'t', 'there isn\'t', 'there aren\'t'],
+        answerIndex: 2,
+        hint: 'คำถามขึ้นต้นด้วย "Is there...?" เวลาตอบปฏิเสธ "No," ต้องตอบว่าอะไร?',
+        explanation: 'คำถาม "Is there...?" ตอบรับว่า "Yes, there is." และตอบปฏิเสธว่า "No, there isn\'t."'
+      },
+      {
+        id: 15, unit: 'u3', unitName: 'Unit 3: Our Town & Safety', type: 'mcq', points: 1,
+        question: 'Luke wants to send a letter to his mom. He goes to the __________.',
+        speakFull: 'Luke wants to send a letter to his mom. He goes to the post office.',
+        thaiTrans: 'ลุคอยากส่งจดหมายให้แม่ เขาไปที่ __________',
+        choices: ['fire station', 'post office', 'train station', 'movie theater'],
+        answerIndex: 1,
+        hint: 'send a letter (ส่งจดหมาย) ต้องไปที่ไหน?',
+        explanation: '"post office" แปลว่า ที่ทำการไปรษณีย์ ใช้สำหรับส่งจดหมายและพัสดุ'
+      },
+      {
+        id: 16, unit: 'u3', unitName: 'Unit 3: Our Town & Safety', type: 'mcq', points: 1,
+        question: 'There is a lot of traffic. Cross the street safely at the __________.',
+        speakFull: 'There is a lot of traffic. Cross the street safely at the crosswalk.',
+        thaiTrans: 'รถเยอะมาก ข้ามถนนอย่างปลอดภัยตรง __________',
+        choices: ['river', 'hotel', 'crosswalk', 'statue'],
+        answerIndex: 2,
+        hint: 'ข้ามถนนอย่างปลอดภัยต้องข้ามตรงทางม้าลาย ภาษาอังกฤษว่าอะไร?',
+        explanation: '"crosswalk" แปลว่า ทางม้าลาย สำหรับข้ามถนนอย่างปลอดภัย'
+      },
+      {
+        id: 17, unit: 'u3', unitName: 'Unit 3: Our Town & Safety', type: 'mcq', points: 1,
+        question: '__________ a big swimming pool near my school.',
+        speakFull: 'There\'s a big swimming pool near my school.',
+        thaiTrans: '__________ สระว่ายน้ำขนาดใหญ่อยู่ใกล้โรงเรียนของฉัน',
+        choices: ['There are', 'There\'s', 'Is there', 'Are there'],
+        answerIndex: 1,
+        hint: 'เป็นประโยคบอกเล่า (ลงท้ายด้วยจุด .) และมีสระว่ายน้ำแค่ "a" (1 แห่ง)',
+        explanation: 'ใช้ "There\'s" (ย่อมาจาก There is) สำหรับประโยคบอกเล่าที่มีของ 1 สิ่ง/1 สถานที่'
+      },
+      {
+        id: 18, unit: 'u3', unitName: 'Unit 3: Our Town & Safety', type: 'mcq', points: 1,
+        question: 'The city is very __________, but the country is quiet and peaceful.',
+        speakFull: 'The city is very noisy, but the country is quiet and peaceful.',
+        thaiTrans: 'ในเมือง __________ มาก แต่ชนบทเงียบสงบ',
+        choices: ['quiet', 'noisy', 'sleepy', 'slow'],
+        answerIndex: 1,
+        hint: 'คำตรงข้ามกับ "quiet" (เงียบ) คือคำว่าอะไร?',
+        explanation: 'ใน Unit 3 เปรียบเทียบ "noisy city" (เมืองที่เสียงดัง) กับ "quiet country" (ชนบทที่เงียบสงบ)'
+      },
+
+      // -------- UNIT 4: Animal Magic (Q19-Q24) --------
+      {
+        id: 19, unit: 'u4', unitName: 'Unit 4: Animal Magic', type: 'mcq', points: 1,
+        question: 'Look at the kangaroo! It\'s __________ very fast!',
+        speakFull: 'Look at the kangaroo! It\'s hopping very fast!',
+        thaiTrans: 'ดูจิงโจ้ตัวนั้นสิ! มันกำลัง __________ เร็วมาก!',
+        choices: ['hop', 'hopping', 'to hop', 'hops'],
+        answerIndex: 1,
+        hint: 'หลัง "It\'s" (It is) เมื่อบอกสิ่งที่กำลังทำอยู่ ต้องเติมอะไรหลังคำกริยา?',
+        explanation: 'Present Progressive (กำลังกระทำอยู่) หลัง "It\'s" ต้องใช้กริยาเติม -ing คือ "hopping"'
+      },
+      {
+        id: 20, unit: 'u4', unitName: 'Unit 4: Animal Magic', type: 'mcq', points: 1,
+        question: 'A flamingo __________ have fur. It has pink feathers.',
+        speakFull: 'A flamingo doesn\'t have fur. It has pink feathers.',
+        thaiTrans: 'นกฟลามิงโก __________ มีขนแบบสัตว์เลี้ยงลูกด้วยนม มันมีขนปีกสีชมพู',
+        choices: ['don\'t', 'isn\'t', 'doesn\'t', 'hasn\'t'],
+        answerIndex: 2,
+        hint: 'สัตว์ 1 ตัว (A flamingo) เวลาทำเป็นปฏิเสธหน้า "have" ใช้คำไหน?',
+        explanation: 'ประธานเอกพจน์ (A flamingo / It) ใช้ "doesn\'t have" (ระวัง! หลัง doesn\'t ใช้ have เสมอ)'
+      },
+      {
+        id: 21, unit: 'u4', unitName: 'Unit 4: Animal Magic', type: 'mcq', points: 1,
+        question: 'Ostriches eat both plants and small animals. They are __________.',
+        speakFull: 'Ostriches eat both plants and small animals. They are omnivores.',
+        thaiTrans: 'นกกระจอกเทศกินทั้งพืชและสัตว์ขนาดเล็ก พวกมันเป็น __________',
+        choices: ['carnivores', 'herbivores', 'omnivores', 'insects'],
+        answerIndex: 2,
+        hint: 'กินเนื้อ=carnivores, กินพืช=herbivores, กินทั้งสองอย่าง=?',
+        explanation: '"omnivores" คือสัตว์ที่กินทั้งพืชและสัตว์ (เช่น ostrich, flamingo)'
+      },
+      {
+        id: 22, unit: 'u4', unitName: 'Unit 4: Animal Magic', type: 'mcq', points: 1,
+        question: 'A __________ is green, lives in the river, and has sharp teeth.',
+        speakFull: 'A crocodile is green, lives in the river, and has sharp teeth.',
+        thaiTrans: '__________ มีสีเขียว อาศัยอยู่ในแม่น้ำ และมีฟันแหลมคม',
+        choices: ['flamingo', 'crocodile', 'kangaroo', 'ostrich'],
+        answerIndex: 1,
+        hint: 'สัตว์สีเขียว อยู่ในแม่น้ำ (river) ฟันแหลมคม คือตัวอะไร?',
+        explanation: '"crocodile" แปลว่า จระเข้ มีลำตัวสีเขียว อยู่ในน้ำ และมีฟันแหลมคม'
+      },
+      {
+        id: 23, unit: 'u4', unitName: 'Unit 4: Animal Magic', type: 'mcq', points: 1,
+        question: 'A: Is the lion sleeping?   B: Yes, __________.',
+        speakFull: 'Is the lion sleeping? Yes, it is.',
+        thaiTrans: 'A: สิงโตกำลังนอนหลับอยู่ใช่ไหม?   B: ใช่ มันกำลังหลับอยู่',
+        choices: ['it does', 'there is', 'it is', 'it isn\'t'],
+        answerIndex: 2,
+        hint: 'ถามด้วย "Is the lion..." (สิงโต 1 ตัว = it) ตอบรับ "Yes," ต้องตอบอย่างไร?',
+        explanation: 'คำถามขึ้นต้นด้วย "Is it / Is the lion..." ตอบรับว่า "Yes, it is."'
+      },
+      {
+        id: 24, unit: 'u4', unitName: 'Unit 4: Animal Magic', type: 'mcq', points: 1,
+        question: 'A tiger __________ sharp claws and orange fur with black stripes.',
+        speakFull: 'A tiger has sharp claws and orange fur with black stripes.',
+        thaiTrans: 'เสือ __________ กรงเล็บแหลมคมและขนสีส้มลายดำ',
+        choices: ['have', 'has', 'is', 'having'],
+        answerIndex: 1,
+        hint: 'เสือ 1 ตัว (A tiger = It) ใช้ have หรือ has?',
+        explanation: 'ประธานเอกพจน์ (A tiger / It) ในประโยคบอกเล่าใช้ "has"'
+      },
+
+      // -------- UNIT 5: Fun Time! & Hobbies (Q25-Q30) --------
+      {
+        id: 25, unit: 'u5', unitName: 'Unit 5: Fun Time! & Hobbies', type: 'mcq', points: 1,
+        question: 'Maya loves music! She likes __________ the recorder.',
+        speakFull: 'Maya loves music! She likes playing the recorder.',
+        thaiTrans: 'มายารักดนตรี! เธอชอบ __________ ขลุ่ยรีคอร์เดอร์',
+        choices: ['play', 'playing', 'doing', 'reading'],
+        answerIndex: 1,
+        hint: 'กฎ Grammar Unit 5: หลัง like / likes ต้องใช้กริยาเติมอะไร?',
+        explanation: 'หลัง "like / likes / don\'t like" ต้องตามด้วย Verb + -ing คือ "playing the recorder"'
+      },
+      {
+        id: 26, unit: 'u5', unitName: 'Unit 5: Fun Time! & Hobbies', type: 'mcq', points: 1,
+        question: 'A: Do you like watching TV?   B: No, I __________. It\'s boring!',
+        speakFull: 'Do you like watching TV? No, I don\'t. It\'s boring!',
+        thaiTrans: 'A: คุณชอบดูทีวีไหม?   B: ไม่ ฉันไม่ชอบ มันน่าเบื่อ!',
+        choices: ['do', 'doesn\'t', 'don\'t', 'am not'],
+        answerIndex: 2,
+        hint: 'ถาม "Do you like...?" ตอบปฏิเสธ "No, I..." ใช้คำไหน?',
+        explanation: 'ถามด้วย "Do you...?" ตอบปฏิเสธว่า "No, I don\'t."'
+      },
+      {
+        id: 27, unit: 'u5', unitName: 'Unit 5: Fun Time! & Hobbies', type: 'mcq', points: 1,
+        question: 'Fred likes __________ exercise in the park after school.',
+        speakFull: 'Fred likes doing exercise in the park after school.',
+        thaiTrans: 'เฟรดชอบ __________ กำลังกายที่สวนสาธารณะหลังเลิกเรียน',
+        choices: ['doing', 'reading', 'do', 'did'],
+        answerIndex: 0,
+        hint: 'ออกกำลังกายใช้กริยา "do exercise" และอยู่หลัง "likes" ต้องเติม -ing!',
+        explanation: 'ใช้คู่คำ "doing exercise" (ออกกำลังกาย) และเติม -ing หลัง "likes"'
+      },
+      {
+        id: 28, unit: 'u5', unitName: 'Unit 5: Fun Time! & Hobbies', type: 'mcq', points: 1,
+        question: 'Rosie uses the internet for __________ photos of her grandpa.',
+        speakFull: 'Rosie uses the internet for looking at photos of her grandpa.',
+        thaiTrans: 'โรซี่ใช้อินเทอร์เน็ตเพื่อ __________ รูปภาพคุณตาของเธอ',
+        choices: ['looking at', 'look at', 'looks at', 'looked'],
+        answerIndex: 0,
+        hint: 'กฎ Grammar Unit 5: หลังคำว่า "for" ต้องใช้ Verb + -ing เสมอ!',
+        explanation: 'หลัง "for" ต้องตามด้วย Verb + -ing คือ "for looking at photos"'
+      },
+      {
+        id: 29, unit: 'u5', unitName: 'Unit 5: Fun Time! & Hobbies', type: 'mcq', points: 1,
+        question: 'Recorders and flutes are __________ instruments. You blow air!',
+        speakFull: 'Recorders and flutes are wind instruments. You blow air!',
+        thaiTrans: 'ขลุ่ยรีคอร์เดอร์และฟลูตเป็นเครื่องดนตรีประเภท __________ คุณต้องเป่าลม!',
+        choices: ['string', 'wind', 'percussion', 'electric'],
+        answerIndex: 1,
+        hint: 'blow air (เป่าลม) → เครื่องสาย=string, เครื่องเป่า=wind, เครื่องตี=percussion',
+        explanation: '"wind instruments" คือเครื่องดนตรีประเภทเป่า เช่น recorder และ flute'
+      },
+      {
+        id: 30, unit: 'u5', unitName: 'Unit 5: Fun Time! & Hobbies', type: 'mcq', points: 1,
+        question: 'Ben loves superheroes. He likes __________ comic books on Sunday.',
+        speakFull: 'Ben loves superheroes. He likes reading comic books on Sunday.',
+        thaiTrans: 'เบนชอบซูเปอร์ฮีโร่ เขาชอบ __________ หนังสือการ์ตูนในวันอาทิตย์',
+        choices: ['watch', 'reading', 'playing', 'read'],
+        answerIndex: 1,
+        hint: 'อ่านหนังสือการ์ตูน (read comic books) + อยู่หลัง "likes" ต้องเติม -ing!',
+        explanation: 'หลัง "likes" ใช้ Verb + -ing และหนังสือการ์ตูนใช้กับกริยา "reading"'
+      }
+    ];
+
+    // ==================== PART 2: BOSS MISSION SETS (10 BLANKS = 10 POINTS) ====================
+    const BOSS_SETS = [
+      {
+        id: 31, unit: 'boss', unitName: 'Boss Level: Maya\'s Secret Diary', type: 'boss', points: 10,
+        title: 'Boss Challenge: Complete Maya\'s Diary (10 คะแนน)',
+        notes: [
+          ['Name?', 'Maya'],
+          ['How old?', 'Eight years old'],
+          ['Live?', 'City'],
+          ['Get up?', 'Six thirty'],
+          ['Go to school?', 'By train'],
+          ['Favorite subjects?', 'Music, PE'],
+          ['Favorite place?', 'Museum'],
+          ['Favorite animal?', 'Elephant'],
+          ['Like?', 'Listening to music'],
+          ['Don\'t like?', 'Watching TV']
+        ],
+        segments: [
+          'Hi! My name\'s ', '. I\'m ', ' years old. I live in a big ',
+          ' with my family. Every morning, I get up at ', ' and I go to school ',
+          '. At school, my favorite subjects are ', ' and ',
+          '. My favorite place in the city is the ', ', and my favorite wild animal is the ',
+          '. After school, I like ', ', but I don\'t like watching TV.'
+        ],
+        answers: ['Maya', 'eight', 'city', 'six thirty', 'by train', 'music', 'PE', 'museum', 'elephant', 'listening to music'],
+        wordBank: ['Maya', 'eight', 'city', 'six thirty', 'by train', 'music', 'PE', 'museum', 'elephant', 'listening to music'],
+        speakFull: 'Hi! My name\'s Maya. I\'m eight years old. I live in a big city with my family. Every morning, I get up at six thirty and I go to school by train. At school, my favorite subjects are music and PE. My favorite place in the city is the museum, and my favorite wild animal is the elephant. After school, I like listening to music, but I don\'t like watching TV.',
+        thaiTrans: 'สวัสดี! ฉันชื่อมายา ฉันอายุ 8 ขวบ ฉันอาศัยอยู่ในเมืองใหญ่กับครอบครัว ทุกเช้าฉันตื่นนอนเวลา 6:30 น. และไปโรงเรียนโดยรถไฟ ที่โรงเรียนวิชาที่ฉันชอบคือดนตรีและพละ สถานที่ที่ฉันชอบในเมืองคือพิพิธภัณฑ์ และสัตว์ป่าที่ฉันชอบคือช้าง หลังเลิกเรียนฉันชอบฟังเพลง แต่ฉันไม่ชอบดูทีวี',
+        hint: 'ดูคำตอบจากตาราง Maya\'s Notes ทางด้านซ้าย (หรือแตะปุ่มคำศัพท์ช่วยเติมด้านล่าง) แล้วเติมให้ตรงช่อง 1–10 ได้เลย!'
+      },
+      {
+        id: 31, unit: 'boss', unitName: 'Boss Level: Noah\'s Story', type: 'boss', points: 10,
+        title: 'Boss Challenge 2: Complete Noah\'s Story (10 คะแนน)',
+        notes: [
+          ['Name?', 'Noah'],
+          ['How old?', 'Eight years old'],
+          ['Live?', 'Country'],
+          ['Get up?', 'Seven thirty'],
+          ['Go to school?', 'By car'],
+          ['Favorite subjects?', 'Math, IT'],
+          ['Favorite place?', 'Movie theater'],
+          ['Favorite animal?', 'Kangaroo'],
+          ['Like?', 'Playing games'],
+          ['Don\'t like?', 'Doing exercise']
+        ],
+        segments: [
+          'Hello! My name\'s ', '. I\'m ', ' years old. I live in the ',
+          ' with my family. Every morning, I get up at ', ' and I go to school ',
+          '. At school, my favorite subjects are ', ' and ',
+          '. My favorite place in town is the ', ', and my favorite wild animal is the ',
+          '. After school, I like ', ', but I don\'t like doing exercise.'
+        ],
+        answers: ['Noah', 'eight', 'country', 'seven thirty', 'by car', 'math', 'IT', 'movie theater', 'kangaroo', 'playing games'],
+        wordBank: ['Noah', 'eight', 'country', 'seven thirty', 'by car', 'math', 'IT', 'movie theater', 'kangaroo', 'playing games'],
+        speakFull: 'Hello! My name\'s Noah. I\'m eight years old. I live in the country with my family. Every morning, I get up at seven thirty and I go to school by car. At school, my favorite subjects are math and IT. My favorite place in town is the movie theater, and my favorite wild animal is the kangaroo. After school, I like playing games, but I don\'t like doing exercise.',
+        thaiTrans: 'สวัสดี! ผมชื่อโนอาห์ ผมอายุ 8 ขวบ ผมอาศัยอยู่ในชนบทกับครอบครัว ทุกเช้าผมตื่นนอนเวลา 7:30 น. และไปโรงเรียนโดยรถยนต์ ที่โรงเรียนวิชาที่ผมชอบคือคณิตศาสตร์และคอมพิวเตอร์ สถานที่ที่ผมชอบในเมืองคือโรงภาพยนตร์ และสัตว์ป่าที่ผมชอบคือจิงโจ้ หลังเลิกเรียนผมชอบเล่นเกม แต่ผมไม่ชอบออกกำลังกาย',
+        hint: 'ดูข้อมูลจากตาราง Noah\'s Notes แล้วเติมคำลงในช่อง (1) ถึง (10) ให้ถูกต้อง (ไม่ซีเรียสตัวพิมพ์เล็ก-ใหญ่ครับ)'
+      }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'english_p3_midterm_history_v1';
+    const CHOICE_LETTERS = ['A', 'B', 'C', 'D'];
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildExamSet(bossIdx = 0, shuffleMcq = false) {
+      let part1 = PART1_QUESTIONS.map(q => ({ ...q, choices: q.choices.slice() }));
+      if (shuffleMcq) {
+        part1 = shuffleArr(part1).map((q, i) => {
+          const correct = q.choices[q.answerIndex];
+          const sc = shuffleArr(q.choices);
+          return { ...q, id: i + 1, choices: sc, answerIndex: sc.indexOf(correct) };
+        });
+      }
+      const boss = BOSS_SETS[bossIdx % BOSS_SETS.length];
+      return [...part1, boss];
+    }
+
+    const state = {
+      view: 'home',
+      previousView: 'home',
+      setNumber: 1,
+      bossIdx: 0,
+      isShuffled: false,
+      speed: 0.78, // Slow-clear default for P.3 kids
+      allQuestions: buildExamSet(0, false),
+      activeQuestions: [],
+      mode: 'practice',
+      scopeLabel: 'ครบทุกบท (40 คะแนน)',
+      currentIndex: 0,
+      answers: {},       // q.id -> choiceIdx (number) OR array[10] (boss)
+      checkedMap: {},
+      flaggedMap: {},
+      hintShownMap: {},
+      thaiShownMap: {},
+      activeBossBlank: 0,
+      vocabFilter: 'u1',
+      timerInterval: null,
+      secondsRemaining: 3000, // 50 mins
+      secondsElapsed: 0,
+      reviewFilter: 'all',
+      history: []
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state.history = JSON.parse(saved);
+    } catch (e) { state.history = []; }
+
+    function saveHistory(entry) {
+      state.history.unshift(entry);
+      if (state.history.length > 10) state.history = state.history.slice(0, 10);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history)); } catch (e) {}
+    }
+
+    const $ = id => document.getElementById(id);
+
+    let toastTimer = null;
+    function showToast(msg, icon = 'info') {
+      const el = $('toast');
+      const inner = $('toast-inner');
+      inner.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-sky-400"></i><span>${msg}</span>`;
+      lucide.createIcons({ nodes: [inner] });
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // ==================== SPEECH SYNTHESIS (EN & TH) ====================
+    let voices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) voices = window.speechSynthesis.getVoices() || [];
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speak(text, lang = 'en-US', onEnd = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ', 'volume-x');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const clean = String(text || '').replace(/_+/g, ' blank ');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = lang;
+        u.rate = lang.startsWith('en') ? state.speed : Math.min(1.0, state.speed + 0.15);
+        if (!voices.length) loadVoices();
+        const prefix = lang.split('-')[0].toLowerCase();
+        const v = voices.find(x => x.lang && x.lang.toLowerCase() === lang.toLowerCase())
+          || voices.find(x => x.lang && x.lang.toLowerCase().startsWith(prefix));
+        if (v) u.voice = v;
+        if (onEnd) u.onend = onEnd;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        showToast('ไม่สามารถเล่นเสียงได้ ลองกดอีกครั้งนะ', 'alert-circle');
+      }
+    }
+
+    function speakEnThenTh(enText, thText) {
+      speak(enText, 'en-US', () => {
+        setTimeout(() => speak(thText, 'th-TH'), 300);
+      });
+    }
+
+    // ==================== SCORING HELPERS ====================
+    function normAns(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function isAnswered(q) {
+      const a = state.answers[q.id];
+      if (q.type === 'mcq') return typeof a === 'number';
+      if (q.type === 'boss') return Array.isArray(a) && a.some(x => normAns(x) !== '');
+      return false;
+    }
+
+    function getEarnedPoints(q) {
+      const a = state.answers[q.id];
+      if (q.type === 'mcq') return a === q.answerIndex ? 1 : 0;
+      if (q.type === 'boss') {
+        if (!Array.isArray(a)) return 0;
+        let pts = 0;
+        q.answers.forEach((ans, i) => {
+          if (normAns(a[i]) === normAns(ans)) pts++;
+        });
+        return pts;
+      }
+      return 0;
+    }
+
+    // ==================== VIEW SWITCHING ====================
+    function setView(name) {
+      state.previousView = state.view;
+      state.view = name;
+      ['home', 'quiz', 'results', 'study', 'answerkey'].forEach(v => {
+        $(`view-${v}`).classList.toggle('hidden', v !== name);
+      });
+      if (name !== 'quiz') {
+        stopTimer();
+        $('header-timer').classList.add('hidden');
+        $('header-timer').classList.remove('flex');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // ==================== TIMER ====================
+    function stopTimer() {
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+    }
+    function startTimer() {
+      stopTimer();
+      state.secondsElapsed = 0;
+      if (state.mode === 'exam') {
+        state.secondsRemaining = 50 * 60;
+        $('header-timer').classList.remove('hidden');
+        $('header-timer').classList.add('flex');
+        $('timer-display').textContent = formatTime(state.secondsRemaining);
+      } else {
+        $('header-timer').classList.add('hidden');
+        $('header-timer').classList.remove('flex');
+      }
+      state.timerInterval = setInterval(() => {
+        state.secondsElapsed++;
+        if (state.mode === 'exam') {
+          state.secondsRemaining--;
+          $('timer-display').textContent = formatTime(Math.max(0, state.secondsRemaining));
+          if (state.secondsRemaining <= 0) {
+            stopTimer();
+            showToast('หมดเวลาสอบแล้ว! กำลังตรวจคะแนน', 'clock');
+            finishQuiz();
+          }
+        }
+      }, 1000);
+    }
+
+    // ==================== START QUIZ ====================
+    function startQuiz(mode, list, scopeLabel) {
+      state.mode = mode;
+      state.activeQuestions = list;
+      state.scopeLabel = scopeLabel;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.checkedMap = {};
+      state.flaggedMap = {};
+      state.hintShownMap = {};
+      state.thaiShownMap = {};
+      state.activeBossBlank = 0;
+
+      $('quiz-mode-badge').textContent = mode === 'exam' ? 'โหมดจำลองสอบ (50 นาที)' : 'โหมดฝึกทำ';
+      $('quiz-mode-badge').className = mode === 'exam'
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
+      $('quiz-scope-label').textContent = scopeLabel;
+
+      setView('quiz');
+      startTimer();
+      renderQuestion();
+      renderNavigator();
+      updateProgress();
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      $('q-number-pill').textContent = q.type === 'boss' ? 'Boss Level (10 คะแนน)' : `Question ${state.currentIndex + 1}`;
+      $('q-unit-badge').textContent = q.unitName;
+      $('q-text').textContent = q.type === 'boss' ? q.title : q.question;
+      $('q-position-text').textContent = `${state.currentIndex + 1} / ${state.activeQuestions.length}`;
+
+      const flagged = !!state.flaggedMap[q.id];
+      $('btn-flag-question').className = flagged
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-100 text-amber-800 text-xs font-bold transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-600 text-xs font-semibold transition';
+      $('flag-label').textContent = flagged ? 'ติดธงแล้ว' : 'ติดธงทบทวน';
+
+      // Thai translation box
+      const showTh = !!state.thaiShownMap[q.id];
+      $('q-thai-box').classList.toggle('hidden', !showTh);
+      $('q-thai-text').textContent = q.thaiTrans;
+      $('btn-q-th-label').textContent = showTh ? 'ซ่อนคำแปลภาษาไทย' : 'ดูคำแปลภาษาไทย';
+
+      const area = $('q-answer-area');
+      const checked = state.mode === 'practice' && !!state.checkedMap[q.id];
+
+      if (q.type === 'mcq') {
+        const selected = state.answers[q.id];
+        area.innerHTML = q.choices.map((ch, idx) => {
+          let cls = 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+          let badgeCls = 'bg-slate-100 text-slate-700';
+          if (checked) {
+            if (idx === q.answerIndex) {
+              cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-200';
+              badgeCls = 'bg-emerald-600 text-white';
+            } else if (idx === selected && selected !== q.answerIndex) {
+              cls = 'border-rose-400 bg-rose-50 text-rose-900';
+              badgeCls = 'bg-rose-500 text-white';
+            } else {
+              cls = 'border-slate-200 bg-slate-50/70 text-slate-400';
+            }
+          } else if (idx === selected) {
+            cls = 'border-blue-500 bg-blue-50 text-blue-950 ring-2 ring-blue-200';
+            badgeCls = 'bg-blue-600 text-white';
+          }
+          return `
+            <div class="flex items-center gap-2">
+              <button type="button" data-choice-idx="${idx}" ${checked ? 'disabled' : ''}
+                class="choice-btn flex-1 text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3.5 ${cls}">
+                <span class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base shrink-0 ${badgeCls}">
+                  ${CHOICE_LETTERS[idx]}
+                </span>
+                <span class="text-base sm:text-lg font-semibold leading-snug">${ch}</span>
+              </button>
+              <button type="button" data-say-choice="${ch.replace(/"/g, '&quot;')}" title="ฟังเสียงตัวเลือกนี้"
+                class="w-11 h-11 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        area.querySelectorAll('[data-choice-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (checked) return;
+            state.answers[q.id] = Number(btn.dataset.choiceIdx);
+            renderQuestion();
+            renderNavigator();
+            updateProgress();
+          });
+        });
+        area.querySelectorAll('[data-say-choice]').forEach(btn => {
+          btn.addEventListener('click', () => speak(btn.dataset.sayChoice, 'en-US'));
+        });
+      } else if (q.type === 'boss') {
+        if (!Array.isArray(state.answers[q.id])) state.answers[q.id] = Array(10).fill('');
+        const vals = state.answers[q.id];
+
+        let storyHtml = '';
+        q.segments.forEach((seg, i) => {
+          storyHtml += seg;
+          if (i < 10) {
+            const ok = checked && normAns(vals[i]) === normAns(q.answers[i]);
+            const bad = checked && !ok;
+            const inpCls = ok
+              ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+              : bad
+                ? 'border-rose-400 bg-rose-50 text-rose-900'
+                : i === state.activeBossBlank
+                  ? 'border-blue-500 bg-blue-50/50 ring-2 ring-blue-200'
+                  : 'border-slate-300 bg-white';
+            storyHtml += `<span class="inline-flex items-center gap-1 mx-0.5 my-1 align-baseline"><span class="text-xs font-extrabold text-blue-700">(${i + 1})</span><input type="text" data-boss-idx="${i}" ${checked ? 'disabled' : ''} value="${String(vals[i] || '').replace(/"/g, '&quot;')}" placeholder="..." class="w-32 sm:w-36 px-2.5 py-1 text-sm sm:text-base font-bold rounded-lg border-2 focus:outline-none ${inpCls}"></span>`;
+          }
+        });
+
+        area.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Clue Table -->
+            <div class="md:col-span-5 rounded-2xl border border-blue-200 overflow-hidden bg-blue-50/40">
+              <div class="bg-blue-600 text-white px-3.5 py-2 text-xs font-extrabold">Notes &amp; Answer Clues (ตารางข้อมูล)</div>
+              <table class="w-full text-xs sm:text-sm">
+                <tbody class="divide-y divide-blue-100">
+                  ${q.notes.map(([k, v]) => `
+                    <tr>
+                      <td class="px-3 py-1.5 font-semibold text-slate-600">${k}</td>
+                      <td class="px-3 py-1.5 font-extrabold text-blue-900">${v}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Story Cloze Box -->
+            <div class="md:col-span-7 space-y-3">
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base leading-loose text-slate-800">
+                ${storyHtml}
+              </div>
+
+              ${!checked ? `
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                  <div class="text-xs font-bold text-amber-900">แตะคำศัพท์ด้านล่างเพื่อเติมลงช่องที่เลือกอยู่ (ช่องที่ ${state.activeBossBlank + 1}) หรือพิมพ์เองได้เลย:</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${shuffleArr(q.wordBank).map(w => `
+                      <button type="button" data-bank-word="${w.replace(/"/g, '&quot;')}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-amber-300 text-slate-800 text-xs sm:text-sm font-bold transition shadow-2xs">
+                        ${w}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        area.querySelectorAll('[data-boss-idx]').forEach(inp => {
+          inp.addEventListener('focus', () => {
+            state.activeBossBlank = Number(inp.dataset.bossIdx);
+          });
+          inp.addEventListener('input', () => {
+            const idx = Number(inp.dataset.bossIdx);
+            state.answers[q.id][idx] = inp.value;
+            renderNavigator();
+            updateProgress();
+          });
+        });
+
+        area.querySelectorAll('[data-bank-word]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (checked) return;
+            const word = btn.dataset.bankWord;
+            state.answers[q.id][state.activeBossBlank] = word;
+            speak(word, 'en-US');
+            if (state.activeBossBlank < 9) state.activeBossBlank++;
+            renderQuestion();
+            renderNavigator();
+            updateProgress();
+          });
+        });
+      }
+
+      // Practice Bar
+      const practiceBar = $('practice-check-bar');
+      if (state.mode === 'practice') {
+        practiceBar.classList.remove('hidden');
+        $('btn-check-current').classList.toggle('hidden', checked);
+      } else {
+        practiceBar.classList.add('hidden');
+      }
+
+      // Hint Box
+      const showHint = state.mode === 'practice' && !!state.hintShownMap[q.id];
+      $('q-hint-box').classList.toggle('hidden', !showHint);
+      if (showHint) $('q-hint-text').textContent = q.hint;
+
+      // Feedback Box
+      const fbBox = $('q-feedback-box');
+      if (checked) {
+        fbBox.classList.remove('hidden');
+        if (q.type === 'mcq') {
+          const ok = getEarnedPoints(q) > 0;
+          fbBox.className = ok
+            ? 'rounded-2xl p-4 sm:p-5 border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm sm:text-base space-y-2'
+            : 'rounded-2xl p-4 sm:p-5 border border-rose-300 bg-rose-50 text-rose-900 text-sm sm:text-base space-y-2';
+          fbBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold flex items-center gap-2 text-base sm:text-lg">
+                <i data-lucide="${ok ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5 ${ok ? 'text-emerald-600' : 'text-rose-600'}"></i>
+                <span>${ok ? 'Awesome! ตอบถูกต้อง (+1 คะแนน)' : 'ยังไม่ถูกนะ มาดูเฉลยกัน'}</span>
+              </div>
+              <button id="btn-fb-say-full" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-blue-700 text-xs font-bold hover:bg-blue-50">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>ฟังประโยคที่สมบูรณ์ (EN)</span>
+              </button>
+            </div>
+            <div class="font-bold">คำตอบที่ถูกต้อง: ${CHOICE_LETTERS[q.answerIndex]}. ${q.choices[q.answerIndex]}</div>
+            <div class="text-slate-700 leading-relaxed pt-1.5 border-t border-black/10"><strong>คำอธิบาย:</strong> ${q.explanation}</div>
+          `;
+          $('btn-fb-say-full').addEventListener('click', () => speak(q.speakFull, 'en-US'));
+        } else {
+          const pts = getEarnedPoints(q);
+          fbBox.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-300 bg-emerald-50 text-slate-800 text-sm space-y-2.5';
+          fbBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-emerald-900 text-base">ได้ ${pts} / 10 คะแนน!</div>
+              <button id="btn-fb-say-story" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-blue-700 text-xs font-bold hover:bg-blue-50">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>ฟังเรื่องราวฉบับสมบูรณ์ (EN)</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">
+              ${q.answers.map((a, i) => `<div class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 font-bold">(${i + 1}) ${a}</div>`).join('')}
+            </div>
+          `;
+          $('btn-fb-say-story').addEventListener('click', () => speak(q.speakFull, 'en-US'));
+        }
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      $('btn-prev-q').disabled = state.currentIndex === 0;
+      $('btn-next-q').disabled = state.currentIndex === state.activeQuestions.length - 1;
+      lucide.createIcons();
+    }
+
+    // ==================== NAVIGATOR ====================
+    function renderNavigator() {
+      const grid = $('question-nav-grid');
+      let flaggedCount = 0;
+      grid.innerHTML = state.activeQuestions.map((q, idx) => {
+        const isCur = idx === state.currentIndex;
+        const answered = isAnswered(q);
+        const flagged = !!state.flaggedMap[q.id];
+        if (flagged) flaggedCount++;
+        const checked = state.mode === 'practice' && !!state.checkedMap[q.id];
+
+        let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        if (checked) {
+          if (q.type === 'mcq') {
+            cls = getEarnedPoints(q) > 0 ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-600';
+          } else {
+            cls = 'bg-emerald-500 text-white border-emerald-600';
+          }
+        } else if (answered) {
+          cls = 'bg-sky-100 text-sky-800 border-sky-300';
+        }
+        if (isCur) cls = 'bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300 scale-105';
+
+        const label = q.type === 'boss' ? 'Boss' : `${idx + 1}`;
+        return `
+          <button type="button" data-nav-idx="${idx}"
+            class="nav-dot relative h-10 rounded-xl border font-bold text-xs sm:text-sm flex items-center justify-center ${cls}">
+            ${label}
+            ${flagged ? '<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-400 border-2 border-white"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const badge = $('nav-flagged-count');
+      if (flaggedCount > 0) { badge.textContent = `ติดธง ${flaggedCount} ข้อ`; badge.classList.remove('hidden'); }
+      else badge.classList.add('hidden');
+
+      grid.querySelectorAll('[data-nav-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.dataset.navIdx);
+          renderQuestion();
+          renderNavigator();
+        });
+      });
+    }
+
+    function updateProgress() {
+      const total = state.activeQuestions.length;
+      const done = state.activeQuestions.filter(isAnswered).length;
+      $('quiz-answered-count').textContent = `${done}/${total}`;
+      $('quiz-progress-bar').style.width = `${total > 0 ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    // ==================== SUBMIT & RESULTS ====================
+    function confirmSubmitExam() {
+      const total = state.activeQuestions.length;
+      const done = state.activeQuestions.filter(isAnswered).length;
+      const rem = total - done;
+      $('confirm-title').textContent = 'ยืนยันการส่งข้อสอบ?';
+      $('confirm-message').textContent = rem > 0
+        ? `ยังเหลือข้อที่ยังไม่ได้ตอบอีก ${rem} ข้อ ต้องการส่งข้อสอบเพื่อตรวจคะแนนเลยหรือไม่?`
+        : `ทำครบแล้ว! พร้อมตรวจคะแนนและดูเฉลยละเอียดเลยไหม?`;
+      $('confirm-modal').classList.remove('hidden');
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      let earned = 0, maxPts = 0;
+      const unitStats = {};
+      const wrongMcq = [];
+
+      state.activeQuestions.forEach(q => {
+        const pts = getEarnedPoints(q);
+        earned += pts;
+        maxPts += q.points;
+        if (!unitStats[q.unit]) unitStats[q.unit] = { name: q.unitName, earned: 0, max: 0 };
+        unitStats[q.unit].earned += pts;
+        unitStats[q.unit].max += q.points;
+        if (q.type === 'mcq' && pts === 0) wrongMcq.push(q);
+      });
+
+      const pct = maxPts > 0 ? Math.round((earned / maxPts) * 100) : 0;
+
+      saveHistory({
+        date: new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }),
+        mode: state.mode === 'exam' ? 'จำลองสอบ' : 'ฝึกทำ',
+        scope: state.scopeLabel,
+        score: earned,
+        total: maxPts,
+        pct,
+        time: formatTime(state.secondsElapsed)
+      });
+      renderHistory();
+
+      $('result-total-score').textContent = `${earned} / ${maxPts}`;
+      $('result-percent').textContent = `${pct}%`;
+      $('result-time-used').textContent = formatTime(state.secondsElapsed);
+
+      if (pct >= 80) {
+        $('result-headline').textContent = 'Quest Complete! ยอดเยี่ยมมาก!';
+        $('result-subtext').textContent = 'น้องพร้อมสำหรับการสอบกลางภาคภาษาอังกฤษ ป.3 แล้วครับ!';
+        try { if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } }); } catch (e) {}
+      } else if (pct >= 60) {
+        $('result-headline').textContent = 'Good Job! ทำได้ดีเลย!';
+        $('result-subtext').textContent = 'ลองกดฝึกซ้ำเฉพาะข้อที่ผิดและฟังเสียงอ่านอีกรอบนะ';
+      } else {
+        $('result-headline').textContent = 'Keep Trying! สู้ๆ นะ!';
+        $('result-subtext').textContent = 'ลองเข้าไปทบทวนคำศัพท์และตาราง Grammar แล้วกลับมาทำอีกรอบได้เลย';
+      }
+
+      const retryBtn = $('btn-retry-wrong');
+      if (wrongMcq.length > 0) {
+        retryBtn.classList.remove('hidden');
+        $('btn-retry-wrong-text').textContent = `ฝึกทำเฉพาะข้อที่ตอบผิด (${wrongMcq.length} ข้อ)`;
+        retryBtn.onclick = () => startQuiz('practice', wrongMcq, `ทบทวนข้อที่ผิด (${wrongMcq.length} ข้อ)`);
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      $('topic-analytics-list').innerHTML = Object.values(unitStats).map(u => {
+        const tp = u.max > 0 ? Math.round((u.earned / u.max) * 100) : 0;
+        const barCls = tp >= 80 ? 'bg-emerald-500' : tp >= 60 ? 'bg-amber-400' : 'bg-rose-500';
+        const tagCls = tp >= 80 ? 'text-emerald-700 bg-emerald-50' : tp >= 60 ? 'text-amber-800 bg-amber-50' : 'text-rose-700 bg-rose-50';
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-slate-800">${u.name}</span>
+              <span class="px-2 py-0.5 rounded-lg text-xs font-bold shrink-0 ${tagCls}">${u.earned}/${u.max} (${tp}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${barCls}" style="width: ${tp}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      state.reviewFilter = 'all';
+      renderReviewList();
+      setView('results');
+    }
+
+    function renderReviewList() {
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const active = btn.dataset.reviewFilter === state.reviewFilter;
+        btn.className = active
+          ? 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
+          : 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+
+      const list = state.activeQuestions.filter(q => {
+        const ok = getEarnedPoints(q) === q.points;
+        if (state.reviewFilter === 'correct') return ok;
+        if (state.reviewFilter === 'wrong') return !ok;
+        return true;
+      });
+
+      if (!list.length) {
+        $('results-review-list').innerHTML = `<div class="text-center py-6 text-slate-400 text-sm">ไม่มีข้อสอบในหมวดนี้</div>`;
+        return;
+      }
+
+      $('results-review-list').innerHTML = list.map((q, i) => {
+        const pts = getEarnedPoints(q);
+        const ok = pts === q.points;
+        if (q.type === 'boss') {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-500 text-white">Boss Level • ได้ ${pts}/${q.points} คะแนน</span>
+                <button data-rev-say="${q.speakFull.replace(/"/g, '&quot;')}" class="btn-rev-say px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-blue-700 text-xs font-bold">🔊 ฟังเรื่องเต็ม (EN)</button>
+              </div>
+              <p class="font-bold text-slate-800">${q.title}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">
+                ${q.answers.map((ans, idx) => {
+                  const uAns = (state.answers[q.id] && state.answers[q.id][idx]) || '-';
+                  const mOk = normAns(uAns) === normAns(ans);
+                  return `<div class="p-2 rounded-lg border ${mOk ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}"><strong>(${idx + 1})</strong> ตอบ: ${uAns}<br><span class="text-emerald-700 font-bold">เฉลย: ${ans}</span></div>`;
+                }).join('')}
+              </div>
+              <p class="text-xs text-slate-600"><strong>คำแปล:</strong> ${q.thaiTrans}</p>
+            </div>
+          `;
+        }
+        const uIdx = state.answers[q.id];
+        const uText = typeof uIdx === 'number' ? `${CHOICE_LETTERS[uIdx]}. ${q.choices[uIdx]}` : 'ไม่ได้ตอบ';
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border ${ok ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Q${state.activeQuestions.indexOf(q) + 1} • ${ok ? 'ถูก' : 'ผิด'}</span>
+                <span class="text-xs font-semibold text-slate-500">${q.unitName}</span>
+              </div>
+              <button data-rev-say="${q.speakFull.replace(/"/g, '&quot;')}" class="btn-rev-say px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-blue-700 text-xs font-bold">🔊 ฟังประโยคเต็ม</button>
+            </div>
+            <p class="font-bold text-slate-800">${q.question}</p>
+            <p class="text-xs text-teal-800">แปล: ${q.thaiTrans}</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              <div>ตอบ: <strong class="${ok ? 'text-emerald-700' : 'text-rose-700'}">${uText}</strong></div>
+              <div>เฉลย: <strong class="text-emerald-700">${CHOICE_LETTERS[q.answerIndex]}. ${q.choices[q.answerIndex]}</strong></div>
+            </div>
+            <p class="text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70"><strong>คำอธิบาย:</strong> ${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+
+      $('results-review-list').querySelectorAll('.btn-rev-say').forEach(btn => {
+        btn.addEventListener('click', () => speak(btn.dataset.revSay, 'en-US'));
+      });
+    }
+
+    // ==================== STUDY VIEW (VOCAB + GRAMMAR) ====================
+    function renderVocabStudy() {
+      const units = [
+        { id: 'u1', label: 'Unit 1: Busy Day' },
+        { id: 'u2', label: 'Unit 2: School' },
+        { id: 'u3', label: 'Unit 3: Town' },
+        { id: 'u4', label: 'Unit 4: Animals' },
+        { id: 'u5', label: 'Unit 5: Hobbies' }
+      ];
+      $('vocab-unit-tabs').innerHTML = units.map(u => `
+        <button data-vunit="${u.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.vocabFilter === u.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+          ${u.label}
+        </button>
+      `).join('');
+      $('vocab-unit-tabs').querySelectorAll('[data-vunit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.vocabFilter = btn.dataset.vunit;
+          renderVocabStudy();
+        });
+      });
+
+      const items = VOCAB_BANK.filter(v => v.u === state.vocabFilter);
+      $('vocab-cards-grid').innerHTML = items.map((v, idx) => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="text-3xl shrink-0">${v.emoji}</span>
+            <div>
+              <div class="font-extrabold text-slate-900 text-base">${v.en}</div>
+              <div class="text-sm font-semibold text-teal-800 mt-0.5">${v.th}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200/70">
+            <button data-vsay-en="${v.en.replace(/"/g, '&quot;')}" class="flex-1 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">🔊 อังกฤษ</button>
+            <button data-vsay-th="${v.th.replace(/"/g, '&quot;')}" class="flex-1 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">🇹🇭 ไทย</button>
+            <button data-vsay-both-en="${v.en.replace(/"/g, '&quot;')}" data-vsay-both-th="${v.th.replace(/"/g, '&quot;')}" class="flex-1 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold transition">▶️ EN→TH</button>
+          </div>
+        </div>
+      `).join('');
+
+      $('vocab-cards-grid').querySelectorAll('[data-vsay-en]').forEach(b => b.addEventListener('click', () => speak(b.dataset.vsayEn, 'en-US')));
+      $('vocab-cards-grid').querySelectorAll('[data-vsay-th]').forEach(b => b.addEventListener('click', () => speak(b.dataset.vsayTh, 'th-TH')));
+      $('vocab-cards-grid').querySelectorAll('[data-vsay-both-en]').forEach(b => b.addEventListener('click', () => speakEnThenTh(b.dataset.vsayBothEn, b.dataset.vsayBothTh)));
+    }
+
+    // ==================== HISTORY ====================
+    function renderHistory() {
+      const container = $('history-container');
+      const clearBtn = $('btn-clear-history');
+      if (!state.history.length) {
+        container.innerHTML = 'ยังไม่มีประวัติการทำข้อสอบ ลองเข้าไปฟังคำศัพท์หรือเริ่มทำชุดแรกกันเลย!';
+        clearBtn.classList.add('hidden');
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs">
+                <th class="py-2 pr-3">วันเวลา</th>
+                <th class="py-2 pr-3">โหมด</th>
+                <th class="py-2 pr-3">ชุดข้อสอบ</th>
+                <th class="py-2 pr-3">คะแนน</th>
+                <th class="py-2">เวลา</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.history.map(h => `
+                <tr>
+                  <td class="py-2 pr-3 text-slate-600 whitespace-nowrap">${h.date}</td>
+                  <td class="py-2 pr-3"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${h.mode}</span></td>
+                  <td class="py-2 pr-3 text-slate-700">${h.scope}</td>
+                  <td class="py-2 pr-3 font-bold ${h.pct >= 80 ? 'text-emerald-600' : h.pct >= 60 ? 'text-amber-600' : 'text-rose-600'}">${h.score}/${h.total} (${h.pct}%)</td>
+                  <td class="py-2 text-slate-500">${h.time}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ==================== ANSWER KEY & PRINT ====================
+    function renderAnswerKeyView() {
+      const part1 = state.allQuestions.filter(q => q.type === 'mcq');
+      const boss = state.allQuestions.find(q => q.type === 'boss');
+
+      $('answerkey-content').innerHTML = `
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-blue-800 border-b border-slate-100 pb-2">Part 1: Multiple Choice (30 Questions — 30 Points)</h3>
+          <div class="space-y-3">
+            ${part1.map((q, idx) => `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Q${idx + 1}</span>
+                    <span class="text-xs font-semibold text-slate-500">${q.unitName}</span>
+                  </div>
+                  <button data-ak-say="${q.speakFull.replace(/"/g, '&quot;')}" class="btn-ak-say px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-blue-700 text-xs font-bold">🔊 ฟังเสียง</button>
+                </div>
+                <p class="font-bold text-slate-900">${q.question}</p>
+                <p class="text-xs text-teal-800">แปล: ${q.thaiTrans}</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-sm pt-1">
+                  ${q.choices.map((c, i) => `
+                    <div class="px-3 py-1 rounded-lg ${i === q.answerIndex ? 'bg-emerald-100 text-emerald-900 font-bold border border-emerald-300' : 'bg-white text-slate-600 border border-slate-200'}">
+                      ${CHOICE_LETTERS[i]}. ${c}
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 pt-1"><strong class="text-emerald-700">เฉลย ${CHOICE_LETTERS[q.answerIndex]}:</strong> ${q.explanation}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${boss ? `
+          <div class="bg-white rounded-3xl border border-amber-200 p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 class="text-lg font-bold text-amber-900 border-b border-amber-100 pb-2">Part 2: ${boss.title}</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm">
+              ${boss.answers.map((a, i) => `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 font-bold">(${i + 1}) ${a}</div>`).join('')}
+            </div>
+            <p class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>Full Story:</strong> ${boss.speakFull}</p>
+            <p class="text-sm text-teal-900"><strong>คำแปลภาษาไทย:</strong> ${boss.thaiTrans}</p>
+          </div>
+        ` : ''}
+      `;
+
+      $('answerkey-content').querySelectorAll('.btn-ak-say').forEach(btn => {
+        btn.addEventListener('click', () => speak(btn.dataset.akSay, 'en-US'));
+      });
+    }
+
+    function printWorksheet(includeAnswers) {
+      const part1 = state.allQuestions.filter(q => q.type === 'mcq');
+      const boss = state.allQuestions.find(q => q.type === 'boss');
+      let bossStory = '';
+      if (boss) {
+        boss.segments.forEach((seg, i) => {
+          bossStory += seg;
+          if (i < 10) bossStory += includeAnswers ? ` <strong>(${i + 1}) ${boss.answers[i]}</strong> ` : ` (${i + 1}) ______________ `;
+        });
+      }
+
+      $('print-area').innerHTML = `
+        <div class="text-center border-b-2 border-black pb-3 mb-5">
+          <h1 class="text-xl font-bold">Primary 3 English 2nd Semester Midterm Practice Exam (Units 1–5)</h1>
+          <p class="text-sm mt-1">Part 1: 30 Multiple Choice (30 pts) • Part 2: Boss Story Cloze (10 pts)${includeAnswers ? ' — Answer Key' : ''}</p>
+          ${!includeAnswers ? '<p class="text-sm mt-2">Name ........................................................... Class P.3/....... Score ........../40</p>' : ''}
+        </div>
+        <h2 class="font-bold text-base mb-3">Part 1: Choose the best answer A, B, C, or D (30 points)</h2>
+        <div class="space-y-3 mb-6">
+          ${part1.map((q, idx) => `
+            <div class="print-break text-sm">
+              <p class="font-semibold">${idx + 1}. ${q.question}</p>
+              <div class="grid grid-cols-4 gap-2 pl-4 mt-1">
+                ${q.choices.map((c, i) => `<div>${CHOICE_LETTERS[i]}. ${c}</div>`).join('')}
+              </div>
+              ${includeAnswers ? `<p class="pl-4 mt-1 text-xs font-bold">Ans: ${CHOICE_LETTERS[q.answerIndex]}. ${q.choices[q.answerIndex]} (${q.explanation})</p>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${boss ? `
+          <div class="print-break">
+            <h2 class="font-bold text-base mb-2">Part 2: ${boss.title}</h2>
+            <p class="text-xs mb-2"><strong>Notes:</strong> ${boss.notes.map(([k, v]) => `${k} ${v}`).join(' • ')}</p>
+            <p class="text-sm leading-loose">${bossStory}</p>
+          </div>
+        ` : ''}
+      `;
+      window.print();
+    }
+
+    // ==================== EVENT WIRING ====================
+    function updateSetBadge() {
+      const bossName = state.bossIdx % 2 === 0 ? "Maya's Diary" : "Noah's Story";
+      $('current-set-badge').textContent = state.isShuffled
+        ? `ชุดสลับข้อ ชุดที่ ${state.setNumber} (Boss: ${bossName})`
+        : `ชุดมาตรฐาน (Boss: ${bossName})`;
+      $('btn-reset-standard').classList.toggle('hidden', !state.isShuffled);
+    }
+
+    function wireEvents() {
+      $('btn-home-logo').addEventListener('click', () => setView('home'));
+      $('btn-back-home').addEventListener('click', () => setView('home'));
+      $('btn-result-home').addEventListener('click', () => setView('home'));
+
+      // Speech speed
+      $('btn-speed-slow').addEventListener('click', () => {
+        state.speed = 0.78;
+        $('btn-speed-slow').className = 'px-2 py-1 rounded-lg bg-blue-600 text-white transition';
+        $('btn-speed-normal').className = 'px-2 py-1 rounded-lg text-blue-700 hover:bg-blue-100 transition';
+        showToast('ปรับความเร็วเสียงภาษาอังกฤษ: ช้า (ฟังชัด)', 'volume-2');
+      });
+      $('btn-speed-normal').addEventListener('click', () => {
+        state.speed = 1.0;
+        $('btn-speed-normal').className = 'px-2 py-1 rounded-lg bg-blue-600 text-white transition';
+        $('btn-speed-slow').className = 'px-2 py-1 rounded-lg text-blue-700 hover:bg-blue-100 transition';
+        showToast('ปรับความเร็วเสียงภาษาอังกฤษ: ปกติ', 'volume-2');
+      });
+
+      $('btn-start-practice').addEventListener('click', () => startQuiz('practice', state.allQuestions, 'ครบทุกบท Units 1–5 + Boss (40 คะแนน)'));
+      $('btn-start-exam').addEventListener('click', () => startQuiz('exam', state.allQuestions, 'จำลองสอบกลางภาค 50 นาที (40 คะแนน)'));
+
+      const doShuffle = () => {
+        state.setNumber++;
+        state.bossIdx = (state.bossIdx + 1) % BOSS_SETS.length;
+        state.isShuffled = true;
+        state.allQuestions = buildExamSet(state.bossIdx, true);
+        updateSetBadge();
+        showToast(`สลับลำดับข้อสอบและเปลี่ยนเรื่อง Boss Mission แล้ว!`, 'shuffle');
+      };
+      $('btn-shuffle-set').addEventListener('click', doShuffle);
+      $('btn-new-set-from-result').addEventListener('click', () => {
+        doShuffle();
+        startQuiz('practice', state.allQuestions, `ชุดสลับข้อ ชุดที่ ${state.setNumber} (40 คะแนน)`);
+      });
+
+      $('btn-reset-standard').addEventListener('click', () => {
+        state.setNumber = 1;
+        state.bossIdx = 0;
+        state.isShuffled = false;
+        state.allQuestions = buildExamSet(0, false);
+        updateSetBadge();
+        showToast('กลับมาใช้ชุดมาตรฐานแล้ว', 'check-circle');
+      });
+
+      document.querySelectorAll('.btn-quick-unit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = btn.dataset.quickUnit;
+          const sub = state.allQuestions.filter(q => q.unit === u);
+          const lbl = sub[0] ? sub[0].unitName : u;
+          startQuiz('practice', sub, lbl);
+        });
+      });
+
+      // Question Audio & Thai Controls
+      $('btn-q-speak-en').addEventListener('click', () => {
+        const q = state.activeQuestions[state.currentIndex];
+        if (!q) return;
+        const checked = state.mode === 'practice' && !!state.checkedMap[q.id];
+        speak(checked || q.type === 'boss' ? q.speakFull : q.question, 'en-US');
+      });
+      $('btn-q-toggle-th').addEventListener('click', () => {
+        const q = state.activeQuestions[state.currentIndex];
+        if (!q) return;
+        state.thaiShownMap[q.id] = !state.thaiShownMap[q.id];
+        renderQuestion();
+      });
+      $('btn-q-speak-th').addEventListener('click', () => {
+        const q = state.activeQuestions[state.currentIndex];
+        if (q) speak(q.thaiTrans, 'th-TH');
+      });
+
+      // Quiz Navigation & Actions
+      $('btn-prev-q').addEventListener('click', () => {
+        if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); renderNavigator(); }
+      });
+      $('btn-next-q').addEventListener('click', () => {
+        if (state.currentIndex < state.activeQuestions.length - 1) { state.currentIndex++; renderQuestion(); renderNavigator(); }
+      });
+      $('btn-flag-question').addEventListener('click', () => {
+        const q = state.activeQuestions[state.currentIndex];
+        state.flaggedMap[q.id] = !state.flaggedMap[q.id];
+        renderQuestion();
+        renderNavigator();
+      });
+      $('btn-hint-current').addEventListener('click', () => {
+        const q = state.activeQuestions[state.currentIndex];
+        state.hintShownMap[q.id] = !state.hintShownMap[q.id];
+        renderQuestion();
+      });
+      $('btn-check-current').addEventListener('click', () => {
+        const q = state.activeQuestions[state.currentIndex];
+        if (!isAnswered(q)) {
+          showToast('ลองเลือกหรือเติมคำตอบก่อนกดตรวจนะ!', 'alert-circle');
+          return;
+        }
+        state.checkedMap[q.id] = true;
+        renderQuestion();
+        renderNavigator();
+      });
+
+      $('btn-submit-exam').addEventListener('click', confirmSubmitExam);
+      $('btn-confirm-cancel').addEventListener('click', () => $('confirm-modal').classList.add('hidden'));
+      $('btn-confirm-ok').addEventListener('click', () => {
+        $('confirm-modal').classList.add('hidden');
+        finishQuiz();
+      });
+
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.reviewFilter = btn.dataset.reviewFilter; renderReviewList(); });
+      });
+
+      // Study Guide
+      $('btn-open-study').addEventListener('click', () => {
+        renderVocabStudy();
+        setView('study');
+      });
+      $('btn-study-back').addEventListener('click', () => setView(state.previousView === 'quiz' && state.activeQuestions.length ? 'quiz' : 'home'));
+      document.querySelectorAll('.btn-gram-say').forEach(btn => {
+        btn.addEventListener('click', () => speak(btn.dataset.gramSay, 'en-US'));
+      });
+
+      // Answer Key & Print
+      $('btn-open-answerkey').addEventListener('click', () => {
+        renderAnswerKeyView();
+        setView('answerkey');
+      });
+      $('btn-answerkey-back').addEventListener('click', () => setView(state.previousView === 'quiz' && state.activeQuestions.length ? 'quiz' : 'home'));
+      $('btn-print-exam-only').addEventListener('click', () => printWorksheet(false));
+      $('btn-print-with-key').addEventListener('click', () => printWorksheet(true));
+
+      $('btn-clear-history').addEventListener('click', () => {
+        state.history = [];
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderHistory();
+        showToast('ล้างประวัติการฝึกทำแล้ว', 'trash-2');
+      });
+    }
+
+    // ==================== INIT ====================
+    wireEvents();
+    updateSetBadge();
+    renderHistory();
+    lucide.createIcons();
+  })();
+  </script>
+</body>
+</html>
